@@ -1,3 +1,7 @@
+Blank cells indicate unknown data.
+
+WSL does not support `winsize` pixels on any terminal.
+
 | Terminal | Platform | Version | `TERM` | `COLORTERM` | `TERM_PROGRAM` | Other Environment Variables | Sixel | Sixel Alpha | [`winsize`](https://man7.org/linux/man-pages/man2/TIOCSWINSZ.2const.html) pixels | `\e[14t` | `\e[16t` | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Gnome Terminal | Linux | 3.46.8 | `xterm-256color` | `truecolor` | - | `GNOME_TERMINAL_SERVICE`, `GNOME_TERMINAL_SCREEN` | No |  | No | Yes | No |  |
