@@ -9,7 +9,7 @@ WSL does not support `winsize` pixels on any terminal.
 | xfce4-terminal | Linux | 1.0.4 | `xterm-256color` | `truecolor` | - |  | No |  | No | Yes | No |  |
 | Windows Terminal | Windows | 1.21.12111.0 | - | - | - | `WT_SESSION` | Yes |  | Yes | Yes | No | Does weird Sixel stuff. |
 | Windows Console | Windows |  | - | - | - |  | No |  | Yes | No | No |  |
-| Terminal | macOS | 2.14 (455.1) | `xterm-256color` | - | `Apple_Terminal` |  | No |  | Yes | Yes | No |  |
+| Terminal | macOS | 2.15 (464) | `xterm-256color` | `truecolor` | `Apple_Terminal` |  | No |  | Yes | Yes | No |  |
 | xterm | Linux | 379 | `xterm` | - | - |  | Yes |  | Yes |  |  |  |
 | VS Code | Windows | 1.103.0 | - | `truecolor` | `vscode` |  | Yes | Yes | Yes | Yes | Yes |  |
 | Alacritty | Linux | 0.11.0 | `alacritty` | `truecolor` | - | `ALACRITTY_SOCKET`, `ALACRITTY_LOG`, `ALACRITTY_WINDOW` | No |  | Yes | Yes | No |  |
