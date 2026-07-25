@@ -1,3 +1,7 @@
+Converted [minefetch.1](../blob/main/minefetch.1) to Markdown using Pandoc.
+
+---
+
 # NAME
 
 `minefetch` — get Minecraft server information
@@ -14,10 +18,10 @@
 The `minefetch` utility is a <span class="Xr">neofetch(1)</span> -like
 tool for getting Minecraft server information.
 
-The `host` may be a domain or IP address. If `host` is an IPv6 address,
-it must be wrapped in square brackets to also provide a `port`. If no
-`host` is provided, **localhost** is used. The default `port` is
-**25565** for Java Edition and **19132** for Bedrock.
+The `host` argument may be a domain name or IP address. If `host` is an
+IPv6 address, it must be wrapped in square brackets to also provide a
+`port`. If no `host` is provided, **localhost** is used. The default
+`port` is **25565** for Java Edition and **19132** for Bedrock.
 
 The options are as follows:
 
@@ -33,7 +37,8 @@ with `-b` as the positional `port` argument is used instead.
 Disable checking for a Bedrock Edition server running on the same host.
 
 `--color` `color`  
-Override terminal color detection. The supported `color` arguments are:
+Override terminal color support detection. The supported `color`
+arguments are:
 
 **never**  
 No color.
@@ -50,17 +55,17 @@ Indexed colors.
 **true**  
 True 24-bit color.
 
-See <span class="Sx">ENVIRONMENT</span> for information on automatic
-color support detection.
+See <span class="Sx">ENVIRONMENT</span> for information on color support
+detection.
 
 `-c`, `--cracked`  
 Check if the Java Edition server is running in offline mode. An
 unauthenticated login request is sent, and the response is used to
-determine the mode. Whitelist detection is also done by reading the
+determine the mode. Whitelist detection is done by reading the
 disconnect message, although it is not accurate as servers can customize
 the message.
 
-Note that login attempts are logged in the server console, and operators
+Note that login attempts are logged in the server console and operators
 will see an unexpected disconnect message there.
 
 `-h`, `--help`  
@@ -79,12 +84,12 @@ Default. Uses terminal colors and Unicode characters.
 *Experimental*. Uses the Sixel image format.
 
 `-l`, `--max-list` `lines`  
-Maximum number of lines to print for a list.
+Maximum number of lines to print for lists. The default value is **10**.
 
 `-o`, `--output` `output`  
 Output format. The supported `output` arguments are **print** and
-**raw**. See <span class="Sx">Print Output</span> and
-<span class="Sx">Raw Output</span>.
+**raw**. The default value is **print**. See <span class="Sx">Print
+Output</span> and <span class="Sx">Raw Output</span>.
 
 `-P`, `--no-palette`  
 Disable printing the Minecraft color palette.
@@ -103,29 +108,32 @@ brevity:
 | Snapshot          | snap       |
 
 For example, “26.1.2 Release Candidate 1” becomes **26.1.2-rc1**.
-Additionally, **latest** is an alias for the latest version known at
-build time (see <span class="Sx">BUGS</span>.)
+Additionally, **latest** serves as an alias for the latest version known
+at build time (see <span class="Sx">BUGS</span>.) The default value is
+**latest**.
 
 `-q`, `--query`  
-Get server information using the Query protocol. Some of this
-information is already available via the status request and will not be
-displayed unless the `-S` flag is passed to disable the status request.
+Get Java Edition server information using the Query protocol. Some of
+this information is already available via the status request and will
+not be displayed unless the `-S` flag is passed to disable Java Edition
+status. Most servers do not have this protocol enabled.
 
 `--query-port` `port`  
 The port to use for the Query protocol. Defaults to the `port` argument.
 
 `-r`, `--rcon`  
-Check whether the RCON protocol is enabled.
+Check whether the RCON protocol is enabled. Most servers do not have
+this protocol enabled.
 
 `--rcon-port` `port`  
 The port to use for the RCON protocol. The default is **25575**.
 
 `-S`, `--no-status`  
-Disable using the Server List Ping interface.
+Disable Java Edition status.
 
 `-s`, `--icon-size` `size`  
 Server icon width as the number of terminal characters. The height will
-be half of this width.
+be half of this width. The default value is **32**.
 
 `-t`, `--timeout` `duration`  
 Maximum time to wait for a response before timing out. The `duration` is
@@ -143,7 +151,7 @@ Check if the server is on Mojang’s blocklist.
 ## Print Output
 
 This is the default mode. The server icon is printed if not disabled
-followed by information lines along its right edge.
+with `-I` followed by information lines along its right edge.
 
 Java Edition lines:
 
@@ -169,7 +177,8 @@ servers use the player list to display arbitrary information.
 
 **Protocol**  
 The server version name and Protocol Version Number (PVN). If the PVN is
-not recognized, it will be printed alone.
+not recognized, it will be printed alone. See
+<span class="Sx">BUGS</span>.
 
 **Icon**  
 Server icon information. The icon is always a 64 × 64 PNG image. What
@@ -188,7 +197,7 @@ from 1 to 16, and the color type is one of the following:
 - RGBA
 
 **Secure chat**  
-Whether the server required chat messages to be cryptographically
+Whether the server requires chat messages to be cryptographically
 signed. This serves as a measure to verify the sender and prevent
 tampering but also allows chat reporting.
 
@@ -217,10 +226,10 @@ is reported.
 Whether a Bedrock Edition server is running on the same host.
 
 **Host**  
-User-provided domain name. Only printed if `host` was a domain name.
+User-provided domain name. Only printed if `host` is a domain name.
 
 **SRV**  
-Resolved SRV record host. Only printed if `host` was a domain name
+Resolved SRV record host. Only printed if `host` is a domain name
 associated with a Minecraft SRV record.
 
 **IP**  
@@ -242,7 +251,8 @@ Whether the server is running in offline mode. Only printed if `-c` is
 passed.
 
 **Whitelist**  
-Whether the server is whitelisted. Only printed if `-c` is passed.
+Whether the server is whitelisted. Only printed if `-c` is passed and
+the server is running in offline mode.
 
 **RCON**  
 Whether the RCON protocol is enabled on the server. Only printed if `-r`
@@ -251,7 +261,7 @@ is passed.
 Bedrock Edition lines:
 
 **Java**  
-Only printed if `-b` was not passed and no Java Edition is detected on
+Only printed if `-b` is not passed and no Java Edition is detected on
 the host.
 
 **Name**  
@@ -285,10 +295,11 @@ User-provided or resolved IP address.
 **Port**  
 User-provided or default port.
 
-A color palette is printed at the end of all information lines. It
-consists of the 16 Minecraft legacy formatting colors. Bedrock Edition’s
-additional 12 colors are printed when `-b` is passed or the Java Edition
-server is offline.
+A color palette is printed at the end of all information lines if not
+disabled with `-P`. It consists of the 16 Minecraft legacy formatting
+colors. Bedrock Edition’s additional 12 colors are printed when `-b` is
+passed or the Java Edition server is offline. The colors may be
+approximations without true color support.
 
 ## Raw Output
 
@@ -297,7 +308,7 @@ asked for to be printed. Only Java Edition status is printed by default.
 Only Bedrock Edition status is printed if `-b` is passed. Query protocol
 status is printed only if `-q` is passed.
 
-See <https://minecraft.wiki> for details on the formats.
+See <https://minecraft.wiki> for details on these formats.
 
 # ENVIRONMENT
 
@@ -315,8 +326,7 @@ colors, and **3** for true color support. See <https://force-color.org>.
 If set to a nonempty value, color support is disabled. See
 <https://no-color.org>.
 
-The `--color` flag in turn can be used to override the environment
-configuration.
+The `--color` flag will override any environment configuration.
 
 # EXAMPLES
 
@@ -363,7 +373,13 @@ Bedrock Edition:
 # CAVEATS
 
 As a measure against server scanners, some servers only respond to a
-second status request.
+second status request. Servers can also disable status reporting
+altogether, so not receiving a response does not necessarily mean the
+server is offline.
+
+Only the **MOTD** text accepts the modern text component format which
+supports true color. Other formatted text uses legacy formatting codes
+which only support 16 colors in Java Edition and 28 in Bedrock Edition.
 
 Bedrock Edition servers do not have an associated icon. The default
 image is printed for all Bedrock Edition servers.
@@ -373,4 +389,5 @@ image is printed for all Bedrock Edition servers.
 Legacy servers (pre-1.7) are not supported.
 
 Version names are generated at build time, so newer servers may have
-their “Protocol” reported as the raw Protocol Version Number only.
+their **Protocol** reported as the raw Protocol Version Number (PVN)
+only and newer versions need to passed using their PVN for `-p`.
